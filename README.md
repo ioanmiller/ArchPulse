@@ -1,6 +1,11 @@
 # ArchPulse
 ArchPulse is a lightweight system monitoring tool developed in Bash for Arch Linux.
 
+
+
+## Dashboard Preview
+<img width="426" height="559" alt="image" src="https://github.com/user-attachments/assets/622f7f21-4797-48ed-ac78-a0455139ef5c" />
+
 # Reason for the project?
 
 As an Arch Linux user, I wanted to develop my own system monitoring tool to understand Bash and develop my skills which allowed me to develop my knowledge of Bash scripting, Linux administration and automation.
