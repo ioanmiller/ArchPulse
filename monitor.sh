@@ -73,6 +73,22 @@ while true; do
         CPU=0
     fi
 
+
+# Battery information
+
+battery_status() {
+    for battery in /sys/class/power_supply/BAT*; do
+        if [[ -r "$battery/capacity" && -r "$battery/status" ]]; then
+            printf "%s%% (%s)\n" \
+                "$(cat "$battery/capacity")" \
+                "$(cat "$battery/status")"
+            return
+        fi
+    done
+
+    echo "Not available"
+}
+
     # Collect memory and disk information
     MEMORY=$(free | awk '/^Mem:/ {
         printf "%d", 100*($2-$7)/$2
@@ -103,10 +119,15 @@ printf '\033[?2026h\033[H\033[2J'
     draw_bar "Memory" "$MEMORY"
     draw_bar "Disk" "$DISK"
 
-    echo
-    printf "%bTOP PROCESSES%b\n\n" "$WHITE" "$RESET"
+echo
+printf "%bHARDWARE MONITORING%b\n\n" "$WHITE" "$RESET"
 
-    ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -n 6
+echo "Battery: $(battery_status)"
+
+echo
+printf "%bTOP PROCESSES%b\n\n" "$WHITE" "$RESET"
+
+ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -n 6
 
     echo
     printf "%b========================================%b\n" "$SLATE" "$RESET"
