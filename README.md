@@ -17,6 +17,11 @@ As an Arch Linux user, I wanted to develop my own system monitoring tool to unde
 - System uptime and hostname
 - Dedicated terminal window 
 - Monochrome minimal interface
+- Battery percentage and charging status
+- CPU temperature monitoring
+- SSD temperature monitoring
+- Wi-Fi temperature monitoring
+- Improved dashboard alignment
 
 ## Installation
 
@@ -56,3 +61,4 @@ Press **Q** to exit.
 |---------|-------------|
 | v1.0.0 | Initial system monitoring dashboard |
 | v1.1.0 | Dedicated Kitty terminal launcher |
+| v1.2.0 | Hardware monitoring and dashboard improvements |
