@@ -4,7 +4,13 @@ ArchPulse is a lightweight system monitoring tool developed in Bash for Arch Lin
 
 
 ## Dashboard Preview
-<img width="426" height="559" alt="image" src="https://github.com/user-attachments/assets/622f7f21-4797-48ed-ac78-a0455139ef5c" />
+
+# Classic 
+<img width="457" height="700" alt="image" src="https://github.com/user-attachments/assets/81dfd167-04c6-4279-a60d-e9f268efaf9a" />
+
+
+# Fancy
+<img width="457" height="700" alt="image" src="https://github.com/user-attachments/assets/43af49e0-92f9-47f3-8dfc-985fa48c4079" />
 
 # Reason for the project?
 
