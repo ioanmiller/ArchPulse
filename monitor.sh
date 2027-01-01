@@ -89,6 +89,25 @@ battery_status() {
     echo "Not available"
 }
 
+# CPU temperature
+  cpu_temp() {
+    sensors | awk '/^Package id 0:/ {printf "%.1f°C\n", $4; exit}'
+}
+
+# Read SSD temperature
+ssd_temp() {
+    sensors | awk '/^Composite:/ {printf "%.1f°C\n", $2; exit}'
+}
+
+# Read Wi-Fi temperature
+wifi_temp() {
+    sensors | awk '
+        /^iwlwifi/ {found=1}
+        /^$/ {found=0}
+        found && /^temp1:/ {printf "%.1f°C\n", $2; exit}
+    '
+}
+        
     # Collect memory and disk information
     MEMORY=$(free | awk '/^Mem:/ {
         printf "%d", 100*($2-$7)/$2
@@ -119,10 +138,15 @@ printf '\033[?2026h\033[H\033[2J'
     draw_bar "Memory" "$MEMORY"
     draw_bar "Disk" "$DISK"
 
+
 echo
 printf "%bHARDWARE MONITORING%b\n\n" "$WHITE" "$RESET"
 
-echo "Battery: $(battery_status)"
+printf "%-18s %s\n" "Battery:" "$(battery_status)"
+printf "%-18s %s\n" "CPU Temperature:" "$(cpu_temp)"
+printf "%-18s %s\n" "SSD Temperature:" "$(ssd_temp)"
+printf "%-18s %s\n" "Wi-Fi Temperature:" "$(wifi_temp)"
+
 
 echo
 printf "%bTOP PROCESSES%b\n\n" "$WHITE" "$RESET"
