@@ -1,6 +1,13 @@
-
 #!/bin/bash
 export LC_ALL=C
+
+# Dashboard selection
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+THEME="${1:-classic}"
+
+if [[ "$THEME" == "fancy" ]]; then
+    source "$SCRIPT_DIR/dashboard.sh"
+fi
 
 # Dashboard visual
 WHITE='\033[38;2;245;245;245m'
@@ -121,6 +128,10 @@ wifi_temp() {
     # Refresh dashboard
 printf '\033[?2026h\033[H\033[2J'
 
+if [[ "$THEME" == "fancy" ]]; then
+    render_fancy
+else
+
     printf "%b" "$WHITE"
     echo "========================================"
     echo "          ARCH SYSTEM MONITOR"
@@ -156,8 +167,12 @@ ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -n 6
     echo
     printf "%b========================================%b\n" "$SLATE" "$RESET"
     printf "%b[Q] Quit%b\n" "$GREY" "$RESET"
+
+   fi
+    
    # end of refresh
     printf '\033[?2026l'
+   
     # Refresh or quit
     read -rsn1 -t 2 key || true
 
